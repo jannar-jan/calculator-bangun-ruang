@@ -1,14 +1,12 @@
 <script setup lang="ts">
 import { ref, computed } from 'vue'; 
 
-// Definisikan tipe untuk data input
 interface InputValues {
     side: number;
     radius: number;
     height: number;
 }
 
-// 1. DATA REAKTIF (Model)
 const availableShapes = ref([
   { id: 'cube', name: 'Kubus' },
   { id: 'sphere', name: 'Bola' },
@@ -22,19 +20,16 @@ const inputValues = ref<InputValues>({
     height: 0,
 });
 
-// 2. COMPUTED PROPERTY (Logika Perhitungan)
 const pi = Math.PI;
 
 const calculationResult = computed(() => {
   const shape = selectedShapeId.value;
   const { side, radius, height } = inputValues.value;
   
-  // Periksa input negatif atau tidak valid
   if (side < 0 || radius < 0 || height < 0 || isNaN(side) || isNaN(radius) || isNaN(height)) {
       return { volume: 'Input tidak valid', area: 'Input tidak valid' };
   }
   
-  // Jika semua input adalah 0, kembalikan 0.00
   if (shape === 'cube' && side === 0) return { volume: '0.00', area: '0.00' };
   if (shape === 'sphere' && radius === 0) return { volume: '0.00', area: '0.00' };
   if (shape === 'cylinder' && (radius === 0 || height === 0)) return { volume: '0.00', area: '0.00' };
@@ -169,20 +164,13 @@ const calculationResult = computed(() => {
 </template>
 
 <style scoped>
-/* CATATAN: Ada konflik style pada .calculator-container di input Anda.
-   Saya menggabungkan dan memperbaiki style agar layout sidebar berfungsi.
-*/
 
-/* ------------------------------------------- */
-/* 1. LAYOUT UTAMA (DESKTOP)                   */
-/* ------------------------------------------- */
 
 #app-layout {
   display: flex; 
   min-height: 100vh;
 }
 
-/* Gaya Sidebar */
 .sidebar {
   width: 250px; 
   background-color: #34495e; 
@@ -212,7 +200,6 @@ const calculationResult = computed(() => {
     padding: 5px;
 }
 
-/* Gaya Konten Utama */
 .main-content {
   flex-grow: 1; 
   padding: 20px;
@@ -220,18 +207,14 @@ const calculationResult = computed(() => {
   overflow-y: auto; 
 }
 
-/* ------------------------------------------- */
-/* 2. CONTAINER KALKULATOR (UMUM)              */
-/* ------------------------------------------- */
 
 .calculator-container {
-  /* Menggabungkan dan memperbaiki style yang konflik */
   max-width: 800px; 
   margin: 0 auto; 
   padding: 30px;
-  border: 1px solid #ccc; /* Border default */
+  border: 1px solid #ccc;
   border-radius: 8px;
-  background-color: white; /* Latar belakang konten */
+  background-color: white; 
   color: #000000;
   font-family: Arial, sans-serif;
   box-shadow: 0 4px 8px rgba(0,0,0,0.1);
@@ -262,19 +245,16 @@ const calculationResult = computed(() => {
   border-radius: 4px;
 }
 
-/* ------------------------------------------- */
-/* 3. RESPONSIVE (MOBILE)                      */
-/* ------------------------------------------- */
+
 
 @media (max-width: 768px) {
   #app-layout {
-    flex-direction: column; /* Tumpuk sidebar di atas konten */
+    flex-direction: column; 
   }
 
   .sidebar {
     width: 100%; 
     height: auto;
-    /* Atur tampilan sidebar agar lebih horizontal di HP */
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
